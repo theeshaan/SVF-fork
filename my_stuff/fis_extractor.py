@@ -17,7 +17,7 @@ def parse_pta_input(file_path):
         content = file.read()
 
     matches = re.findall(r"##<(?P<name>.+)> Source Loc: { (.*)?\"ln\": (?P<line>\d+),.* \"(file|fl)\": \"(?P<file>.+)\" }\nPtr (\d+)", content)
-    
+
     for match in matches:
         name, _, line, _, fl, node_id = match
         token_map[int(node_id)] = (name, fl, line)
@@ -51,7 +51,7 @@ def parse_callgraph_dot(dot_file_path):
 
     # Regex for CallGraphNode in callgraph_final.dot
     node_re = re.compile(r'Node(?P<id>0x[0-9a-f]+)\s+\[.*?label="\{CallGraphNode ID: (?P<node_id>\d+) \\{fun: (?P<func_name>.*?)\\}.*?"\];')
-    
+
     if not Path(dot_file_path).exists():
         return call_graph, {}
 
@@ -71,14 +71,14 @@ def remove_dead_nodes(graph, token_map, func_name_map):
     # Pass 1: Bridge hidden nodes (nodes not in token_map)
     # If A -> B -> C and B is hidden (not in token_map), make A -> C.
     # What's not in token map? Unnamed ptrs.
-    
+
     # We need a fixpoint loop because we might have chains of hidden nodes
     change = True
     while change:
         change = False
         hidden_nodes = [n for n in graph.keys() if n not in token_map]
         hidden_set = set(hidden_nodes) # fast look up
-        
+
         # Build reverse graph for efficient parent lookup
         # We only care about edges pointing TO hidden nodes
         parents = defaultdict(set)
@@ -96,9 +96,9 @@ def remove_dead_nodes(graph, token_map, func_name_map):
                         graph[p].remove(hidden)
                         graph[p].update(children)
                         change = True
-            
+
             # Remove hidden node from graph definition
-            if hidden in graph: 
+            if hidden in graph:
                 graph.pop(hidden)
                 # Removing a hidden node is a change
                 change = True
@@ -115,7 +115,7 @@ def remove_dead_nodes(graph, token_map, func_name_map):
             #     graph.pop(node)
             #     change = True
             #     continue
-            
+
             # Case 2: Node points only to itself/same-token (Redundant)
             # Logic: if A -> {B} and Token(A) == Token(B), remove A.
             if len(graph[node]) == 1:
@@ -124,9 +124,9 @@ def remove_dead_nodes(graph, token_map, func_name_map):
                     graph.pop(node)
                     change = True
                     continue
-            
+
             # Case 3: Prune edges to non-existent nodes (should be handled by bridging, but for safety)
-            # Actually, bridging restricted itself to `graph.keys()`. 
+            # Actually, bridging restricted itself to `graph.keys()`.
             # If there are pointees that are NOT in graph.keys() AND NOT in token_map, they are dead ends.
             current_pointees = list(graph[node])
             for p in current_pointees:
@@ -143,10 +143,10 @@ def remove_dead_nodes(graph, token_map, func_name_map):
 # # not really required for now
 # def remap_nodes(graph, token_map):
 #     node_mapping = {node: idx + 3 for idx, node in enumerate(sorted(token_map.keys()))}
-    
+
 #     new_token_map = {idx: token_map[node] for node, idx in node_mapping.items()}
 
-    
+
 #     new_graph = defaultdict(set)
 #     for ptr, points in graph.items():
 #         if ptr not in node_mapping:
@@ -167,7 +167,7 @@ def map_variables_to_functions(token_map, func_name_map):
     # Identify function start lines
     func_starts = []
     seen_funcs = set()
-    
+
     sorted_tokens = sorted(token_map.items(), key=lambda x: int(x[1][2])) # Sort by line
 
     for _, (name, file, line) in sorted_tokens:
@@ -180,23 +180,23 @@ def map_variables_to_functions(token_map, func_name_map):
             if entry not in seen_funcs:
                 func_starts.append(entry)
                 seen_funcs.add(entry)
-    
+
     func_starts.sort() # Sort by file, then line
-    
+
     funcs_by_file = defaultdict(list)
     for f, l, n in func_starts:
         funcs_by_file[f].append((l, n))
 
     new_token_map = {}
-    
+
     for node_id, (name, file, line) in token_map.items():
         line_int = int(line)
-        
+
         if name in func_name_map:
              demangled = func_name_map[name]
              new_token_map[node_id] = (demangled, file, line)
              continue
-             
+
         target_func = None
         if file in funcs_by_file:
             candidates = funcs_by_file[file]
@@ -204,14 +204,14 @@ def map_variables_to_functions(token_map, func_name_map):
                 if f_start <= line_int:
                     target_func = f_name
                 else:
-                    break 
-        
+                    break
+
         if target_func:
             new_name = f"{name}_{target_func}"
             new_token_map[node_id] = (new_name, file, line)
         else:
-            new_token_map[node_id] = (name, file, line)    
-            
+            new_token_map[node_id] = (name, file, line)
+
     return new_token_map
 
 def build_index_to_id_map(token_map, func_name_map):
@@ -226,7 +226,7 @@ def display_pts_to_info(graph, id_map):
     for pointer, pointees in graph.items():
         if pointer not in id_map:
             continue
-        
+
         pointee_names = [id_map[p] for p in pointees if p in id_map]
         print(f"{id_map[pointer]:<60} {{{', '.join(pointee_names)}}}")
 
@@ -243,10 +243,56 @@ def remove_stl_pointers(graph, token_map):
             if "std::" in token_map[pointee][0]:
                 graph[pointer].remove(pointee)
 
+class PTSQuery:
+    """Load a .pta dump once, then query pointees by variable name."""
+
+    def __init__(self, pta_file, dot_file="callgraph_final.dot"):
+        self.graph, self.token_map = parse_pta_input(pta_file)
+        _, self.func_name_map = parse_callgraph_dot(dot_file)
+        self.token_map = map_variables_to_functions(self.token_map, self.func_name_map)
+        remove_dead_nodes(self.graph, self.token_map, self.func_name_map)
+        self.id_map = build_index_to_id_map(self.token_map, self.func_name_map)
+
+        # Build reverse lookup: name --> list of node_ids
+        self.name_to_ids = defaultdict(list)
+        for node_id, name in self.id_map.items():
+            self.name_to_ids[name].append(node_id)
+
+    def query(self, var_name):
+        """Return the set of pointee names for a given variable name.
+
+        Accepts either the raw name ('p') or the function-qualified name ('p_main').
+        Returns a set of pointee name strings, or None if not found.
+        """
+        # Try exact match first
+        ids = self.name_to_ids.get(var_name)
+
+        # Fallback: suffix match (user says 'p', we match 'p_main')
+        if not ids:
+            ids = []
+            for name, node_ids in self.name_to_ids.items():
+                # Match 'p' against 'p_main' by checking the prefix before the last '_'
+                prefix = name.rsplit("_", 1)[0]
+                if prefix == var_name:
+                    ids.extend(node_ids)
+
+        if not ids:
+            return None
+
+        pointees = set()
+        for nid in ids:
+            if nid in self.graph:
+                for p in self.graph[nid]:
+                    if p in self.id_map:
+                        pointees.add(self.id_map[p])
+        return pointees
+
+
 if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description="A utility to parse SVF output and print source variables' points-to information on the terminal.")
     parser.add_argument("filename", help="Input file name")
+    parser.add_argument("-q", "--query", help="Query pointees of a specific variable", default=None)
     args = parser.parse_args()
     filename = args.filename
 
@@ -255,21 +301,13 @@ if __name__ == "__main__":
         print(f"Error: {pta_file} not found")
         exit(1)
 
-    pta_graph, token_map = parse_pta_input(pta_file)
-    
-    # Parse callgraph to get function names
-    dot_file = "callgraph_final.dot"
-    call_graph, func_name_map = parse_callgraph_dot(dot_file) # func_name_map just maps mangled function names to demangled names. The purpose of this function is just to identify the functions present in the program
-    
-    # Map variables
-    token_map = map_variables_to_functions(token_map, func_name_map)
+    pts = PTSQuery(pta_file)
 
-    remove_dead_nodes(pta_graph, token_map, func_name_map)
-
-    # remove_stl_pointers(pta_graph, token_map) # seems a bit scammy, check this out carefully
-
-    # pta_graph, token_map = remap_nodes(pta_graph, token_map)
-
-    index_to_id_map = build_index_to_id_map(token_map, func_name_map)
-
-    display_pts_to_info(pta_graph, index_to_id_map)
+    if args.query:
+        result = pts.query(args.query)
+        if result is None:
+            print(f"Variable '{args.query}' not found")
+        else:
+            print(f"{args.query} -> {result}")
+    else:
+        display_pts_to_info(pts.graph, pts.id_map)
