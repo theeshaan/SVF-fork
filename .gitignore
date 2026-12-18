@@ -29,3 +29,6 @@ compile_commands.json
 my_stuff/notes/atharva/
 my_stuff/testing/atharva/
 *__pycache__*
+SVF-fork.code-workspace
+callgraph_final.dot
+callgraph_initial.dot
