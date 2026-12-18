@@ -1,0 +1,336 @@
+Writing 'callgraph_initial.dot'...
+----------------------------------------------
+##<> Source Loc: { constant data }
+Ptr 0 		PointsTo: {empty}
+
+----------------------------------------------
+
+Ptr 1 		PointsTo: {empty}
+
+----------------------------------------------
+##<Dummy Obj > id:2
+Ptr 2 		PointsTo: {empty}
+
+----------------------------------------------
+##<Dummy Obj > id:3
+Ptr 3 		PointsTo: {empty}
+
+----------------------------------------------
+##<func.si> Source Loc: { Glob  }
+Ptr 4 		PointsTo: { 5 }
+
+!!Target NodeID 5	 [<func.si> Source Loc: { Glob  }] 
+----------------------------------------------
+##<func.si> Source Loc: { Glob  }
+Ptr 5 		PointsTo: { 19 }
+
+!!Target NodeID 19	 [<num> Source Loc: { "ln": 4, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<num> Source Loc: { Glob "ln": 23, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 6 		PointsTo: { 8 }
+
+!!Target NodeID 8	 [<num> Source Loc: { Glob "ln": 23, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<> Source Loc: { constant data }
+Ptr 7 		PointsTo: { 3 }
+
+!!Target NodeID 3	 [Dummy Obj id: 3]
+----------------------------------------------
+##<num> Source Loc: { Glob "ln": 23, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 8 		PointsTo: {empty}
+
+----------------------------------------------
+##<y> Source Loc: { Glob "ln": 24, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 9 		PointsTo: { 10 }
+
+!!Target NodeID 10	 [<y> Source Loc: { Glob "ln": 24, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<y> Source Loc: { Glob "ln": 24, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 10 		PointsTo: { 8 }
+
+!!Target NodeID 8	 [<num> Source Loc: { Glob "ln": 23, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<q> Source Loc: { Glob "ln": 25, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 11 		PointsTo: { 12 }
+
+!!Target NodeID 12	 [<q> Source Loc: { Glob "ln": 25, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<q> Source Loc: { Glob "ln": 25, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 12 		PointsTo: { 8 }
+
+!!Target NodeID 8	 [<num> Source Loc: { Glob "ln": 23, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<se> Source Loc: { Glob "ln": 26, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 13 		PointsTo: { 14 }
+
+!!Target NodeID 14	 [<se> Source Loc: { Glob "ln": 26, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<se> Source Loc: { Glob "ln": 26, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 14 		PointsTo: {empty}
+
+----------------------------------------------
+##<func> Source Loc: { "ln": 3, "file": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 15 		PointsTo: { 16 }
+
+!!Target NodeID 16	 [<func> Source Loc: { "ln": 3, "file": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<func> Source Loc: { "ln": 3, "file": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 16 		PointsTo: {empty}
+
+----------------------------------------------
+##<func> Source Loc: { "ln": 3, "file": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 17 		PointsTo: {empty}
+
+----------------------------------------------
+##<num> Source Loc: { "ln": 4, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 18 		PointsTo: { 19 }
+
+!!Target NodeID 19	 [<num> Source Loc: { "ln": 4, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<num> Source Loc: { "ln": 4, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 19 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { constant data }
+Ptr 20 		PointsTo: { 3 }
+
+!!Target NodeID 3	 [Dummy Obj id: 3]
+----------------------------------------------
+##<p> Source Loc: { "ln": 11, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 21 		PointsTo: { 22 }
+
+!!Target NodeID 22	 [<p> Source Loc: { "ln": 11, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<p> Source Loc: { "ln": 11, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 22 		PointsTo: { 19 }
+
+!!Target NodeID 19	 [<num> Source Loc: { "ln": 4, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<q> Source Loc: { "ln": 14, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 23 		PointsTo: { 24 }
+
+!!Target NodeID 24	 [<q> Source Loc: { "ln": 14, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<q> Source Loc: { "ln": 14, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 24 		PointsTo: { 19 }
+
+!!Target NodeID 19	 [<num> Source Loc: { "ln": 4, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<post_decl> Source Loc: { "ln": 17, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 25 		PointsTo: { 26 }
+
+!!Target NodeID 26	 [<post_decl> Source Loc: { "ln": 17, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<post_decl> Source Loc: { "ln": 17, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 26 		PointsTo: { 19 }
+
+!!Target NodeID 19	 [<num> Source Loc: { "ln": 4, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<> Source Loc: { "ln": 4, "cl": 9, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 27 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 8, "cl": 8, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 28 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 11, "cl": 10, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 29 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 11, "cl": 14, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 30 		PointsTo: { 19 }
+
+!!Target NodeID 19	 [<num> Source Loc: { "ln": 4, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<> Source Loc: { "ln": 11, "cl": 10, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 31 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 14, "cl": 10, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 32 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 14, "cl": 10, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 33 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 17, "cl": 10, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 34 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 18, "cl": 15, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 35 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 20, "cl": 5, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 36 		PointsTo: {empty}
+
+----------------------------------------------
+##<llvm.dbg.declare> Source Loc: 
+Ptr 37 		PointsTo: { 38 }
+
+!!Target NodeID 38	 [<llvm.dbg.declare> Source Loc: ] 
+----------------------------------------------
+##<llvm.dbg.declare> Source Loc: 
+Ptr 38 		PointsTo: {empty}
+
+----------------------------------------------
+##<llvm.dbg.declare> Source Loc: 
+Ptr 39 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { 0th arg llvm.dbg.declare  }
+Ptr 40 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { 1st arg llvm.dbg.declare  }
+Ptr 41 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { 2nd arg llvm.dbg.declare  }
+Ptr 42 		PointsTo: {empty}
+
+----------------------------------------------
+##<main> Source Loc: { "ln": 30, "file": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 43 		PointsTo: { 44 }
+
+!!Target NodeID 44	 [<main> Source Loc: { "ln": 30, "file": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<main> Source Loc: { "ln": 30, "file": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 44 		PointsTo: {empty}
+
+----------------------------------------------
+##<main> Source Loc: { "ln": 30, "file": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 45 		PointsTo: {empty}
+
+----------------------------------------------
+##<num> Source Loc: { "ln": 32, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 46 		PointsTo: { 47 }
+
+!!Target NodeID 47	 [<num> Source Loc: { "ln": 32, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<num> Source Loc: { "ln": 32, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 47 		PointsTo: {empty}
+
+----------------------------------------------
+##<arr> Source Loc: { "ln": 33, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 48 		PointsTo: { 49 }
+
+!!Target NodeID 49	 [<arr> Source Loc: { "ln": 33, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<arr> Source Loc: { "ln": 33, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 49 		PointsTo: { 59 }
+
+!!Target NodeID 59	 [<call> Source Loc: { "ln": 33, "cl": 22, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<p> Source Loc: { "ln": 34, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 50 		PointsTo: { 51 }
+
+!!Target NodeID 51	 [<p> Source Loc: { "ln": 34, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<p> Source Loc: { "ln": 34, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 51 		PointsTo: { 47 }
+
+!!Target NodeID 47	 [<num> Source Loc: { "ln": 32, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<num2> Source Loc: { "ln": 37, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 52 		PointsTo: { 53 }
+
+!!Target NodeID 53	 [<num2> Source Loc: { "ln": 37, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<num2> Source Loc: { "ln": 37, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 53 		PointsTo: {empty}
+
+----------------------------------------------
+##<q> Source Loc: { "ln": 38, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 54 		PointsTo: { 55 }
+
+!!Target NodeID 55	 [<q> Source Loc: { "ln": 38, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<q> Source Loc: { "ln": 38, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 55 		PointsTo: { 47 53 }
+
+!!Target NodeID 47	 [<num> Source Loc: { "ln": 32, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+!!Target NodeID 53	 [<num2> Source Loc: { "ln": 37, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<> Source Loc: { "ln": 32, "cl": 9, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 56 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 33, "cl": 10, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 57 		PointsTo: {empty}
+
+----------------------------------------------
+##<call> Source Loc: { "ln": 33, "cl": 22, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 58 		PointsTo: { 59 }
+
+!!Target NodeID 59	 [<call> Source Loc: { "ln": 33, "cl": 22, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }] 
+----------------------------------------------
+##<call> Source Loc: { "ln": 33, "cl": 22, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 59 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { constant data }
+Ptr 60 		PointsTo: { 3 }
+
+!!Target NodeID 3	 [Dummy Obj id: 3]
+----------------------------------------------
+##<malloc> Source Loc: 
+Ptr 61 		PointsTo: { 62 }
+
+!!Target NodeID 62	 [<malloc> Source Loc: ] 
+----------------------------------------------
+##<malloc> Source Loc: 
+Ptr 62 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 33, "cl": 10, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 63 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 34, "cl": 10, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 64 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 34, "cl": 10, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 65 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 37, "cl": 9, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 66 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 38, "cl": 10, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 67 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 38, "cl": 10, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 68 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 39, "cl": 9, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 69 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 39, "cl": 7, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 70 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 40, "cl": 7, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 71 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 41, "cl": 1, "fl": "./my_stuff/testing/atharva/c_codes/all_tests.c" }
+Ptr 72 		PointsTo: {empty}
+
+----------------------------------------------
+##<malloc> Source Loc: 
+Ptr 73 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { 0th arg malloc  }
+Ptr 74 		PointsTo: {empty}
+
+----------------------------------------------
+Writing 'callgraph_final.dot'...

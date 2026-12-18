@@ -1,0 +1,15 @@
+Pointer                                                      Pointees
+num                                                          {}
+y                                                            {num}
+q                                                            {num}
+se                                                           {}
+num_func                                                     {}
+p_func                                                       {num_func}
+q_func                                                       {num_func}
+post_decl_func                                               {num_func}
+num_main                                                     {}
+arr_main                                                     {call_main}
+p_main                                                       {num_main}
+num2_main                                                    {}
+q_main                                                       {num2_main, num_main}
+call_main                                                    {}
