@@ -1,0 +1,575 @@
+Writing 'callgraph_initial.dot'...
+----------------------------------------------
+##<> Source Loc: { constant data }
+Ptr 0 		PointsTo: {empty}
+
+----------------------------------------------
+
+Ptr 1 		PointsTo: {empty}
+
+----------------------------------------------
+##<Dummy Obj > id:2
+Ptr 2 		PointsTo: {empty}
+
+----------------------------------------------
+##<Dummy Obj > id:3
+Ptr 3 		PointsTo: {empty}
+
+----------------------------------------------
+##<_ZStL8__ioinit> Source Loc: { Glob  }
+Ptr 4 		PointsTo: { 5 }
+
+!!Target NodeID 5	 [<_ZStL8__ioinit> Source Loc: { Glob  }] 
+----------------------------------------------
+##<_ZStL8__ioinit> Source Loc: { Glob  }
+Ptr 5 		PointsTo: {empty}
+
+----------------------------------------------
+##<__dso_handle> Source Loc: { Glob  }
+Ptr 6 		PointsTo: { 7 }
+
+!!Target NodeID 7	 [<__dso_handle> Source Loc: { Glob  }] 
+----------------------------------------------
+##<__dso_handle> Source Loc: { Glob  }
+Ptr 7 		PointsTo: {empty}
+
+----------------------------------------------
+##<_ZN4Base7ctr_ptrE> Source Loc: { Glob  }
+Ptr 8 		PointsTo: { 9 }
+
+!!Target NodeID 9	 [<_ZN4Base7ctr_ptrE> Source Loc: { Glob  }] 
+----------------------------------------------
+##<_ZN4Base7ctr_ptrE> Source Loc: { Glob  }
+Ptr 9 		PointsTo: { 43 }
+
+!!Target NodeID 43	 [<ctr> Source Loc: { "ln": 27, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<_ZSt4cout> Source Loc: { Glob  }
+Ptr 10 		PointsTo: { 11 }
+
+!!Target NodeID 11	 [<_ZSt4cout> Source Loc: { Glob  }] 
+----------------------------------------------
+##<_ZSt4cout> Source Loc: { Glob  }
+Ptr 11 		PointsTo: {empty}
+
+----------------------------------------------
+##<llvm.global_ctors> Source Loc: { Glob  }
+Ptr 12 		PointsTo: { 15 }
+
+!!Target NodeID 15	 [<llvm.global_ctors> Source Loc: { Glob  }] 
+----------------------------------------------
+##<> Source Loc: { constant data }
+Ptr 13 		PointsTo: { 3 }
+
+!!Target NodeID 3	 [Dummy Obj id: 3]
+----------------------------------------------
+##<_GLOBAL__sub_I_static_test.cpp> Source Loc: { "ln": 0, "file": "testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 14 		PointsTo: { 121 }
+
+!!Target NodeID 121	 [<_GLOBAL__sub_I_static_test.cpp> Source Loc: { "ln": 0, "file": "testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<llvm.global_ctors> Source Loc: { Glob  }
+Ptr 15 		PointsTo: {empty}
+
+----------------------------------------------
+##<__cxx_global_var_init> Source Loc: { "ln": 0, "file": "testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 16 		PointsTo: { 17 }
+
+!!Target NodeID 17	 [<__cxx_global_var_init> Source Loc: { "ln": 0, "file": "testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<__cxx_global_var_init> Source Loc: { "ln": 0, "file": "testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 17 		PointsTo: {empty}
+
+----------------------------------------------
+##<__cxx_global_var_init> Source Loc: { "ln": 0, "file": "testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 18 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 74, "cl": 25, "fl": "/usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/c++/11/iostream" }
+Ptr 19 		PointsTo: {empty}
+
+----------------------------------------------
+##<_ZNSt8ios_base4InitC1Ev> Source Loc: 
+Ptr 20 		PointsTo: { 21 }
+
+!!Target NodeID 21	 [<_ZNSt8ios_base4InitC1Ev> Source Loc: ] 
+----------------------------------------------
+##<_ZNSt8ios_base4InitC1Ev> Source Loc: 
+Ptr 21 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 0, "cl": 0, "fl": "testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 22 		PointsTo: {empty}
+
+----------------------------------------------
+##<_ZNSt8ios_base4InitD1Ev> Source Loc: 
+Ptr 23 		PointsTo: { 24 }
+
+!!Target NodeID 24	 [<_ZNSt8ios_base4InitD1Ev> Source Loc: ] 
+----------------------------------------------
+##<_ZNSt8ios_base4InitD1Ev> Source Loc: 
+Ptr 24 		PointsTo: {empty}
+
+----------------------------------------------
+##<__cxa_atexit> Source Loc: 
+Ptr 25 		PointsTo: { 26 }
+
+!!Target NodeID 26	 [<__cxa_atexit> Source Loc: ] 
+----------------------------------------------
+##<__cxa_atexit> Source Loc: 
+Ptr 26 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 74, "cl": 25, "fl": "/usr/lib/gcc/x86_64-linux-gnu/11/../../../../include/c++/11/iostream" }
+Ptr 27 		PointsTo: {empty}
+
+----------------------------------------------
+##<_ZNSt8ios_base4InitC1Ev> Source Loc: 
+Ptr 28 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { 0th arg _ZNSt8ios_base4InitC1Ev  }
+Ptr 29 		PointsTo: {empty}
+
+----------------------------------------------
+##<_ZNSt8ios_base4InitD1Ev> Source Loc: 
+Ptr 30 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { 0th arg _ZNSt8ios_base4InitD1Ev  }
+Ptr 31 		PointsTo: {empty}
+
+----------------------------------------------
+##<__cxa_atexit> Source Loc: 
+Ptr 32 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { 0th arg __cxa_atexit  }
+Ptr 33 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { 1st arg __cxa_atexit  }
+Ptr 34 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { 2nd arg __cxa_atexit  }
+Ptr 35 		PointsTo: {empty}
+
+----------------------------------------------
+##<main> Source Loc: { "ln": 26, "file": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 36 		PointsTo: { 37 }
+
+!!Target NodeID 37	 [<main> Source Loc: { "ln": 26, "file": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<main> Source Loc: { "ln": 26, "file": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 37 		PointsTo: {empty}
+
+----------------------------------------------
+##<main> Source Loc: { "ln": 26, "file": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 38 		PointsTo: {empty}
+
+----------------------------------------------
+##<retval> Source Loc: 
+Ptr 39 		PointsTo: { 40 }
+
+!!Target NodeID 40	 [<retval> Source Loc: ] 
+----------------------------------------------
+##<retval> Source Loc: 
+Ptr 40 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { constant data }
+Ptr 41 		PointsTo: { 3 }
+
+!!Target NodeID 3	 [Dummy Obj id: 3]
+----------------------------------------------
+##<ctr> Source Loc: { "ln": 27, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 42 		PointsTo: { 43 }
+
+!!Target NodeID 43	 [<ctr> Source Loc: { "ln": 27, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<ctr> Source Loc: { "ln": 27, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 43 		PointsTo: {empty}
+
+----------------------------------------------
+##<obj1> Source Loc: { "ln": 30, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 44 		PointsTo: { 45 }
+
+!!Target NodeID 45	 [<obj1> Source Loc: { "ln": 30, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<obj1> Source Loc: { "ln": 30, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 45 		PointsTo: {empty}
+
+----------------------------------------------
+##<obj2> Source Loc: { "ln": 31, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 46 		PointsTo: { 47 }
+
+!!Target NodeID 47	 [<obj2> Source Loc: { "ln": 31, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<obj2> Source Loc: { "ln": 31, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 47 		PointsTo: {empty}
+
+----------------------------------------------
+##<obj3> Source Loc: { "ln": 32, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 48 		PointsTo: { 49 }
+
+!!Target NodeID 49	 [<obj3> Source Loc: { "ln": 32, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<obj3> Source Loc: { "ln": 32, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 49 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: 
+Ptr 50 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { constant data }
+Ptr 51 		PointsTo: { 3 }
+
+!!Target NodeID 3	 [Dummy Obj id: 3]
+----------------------------------------------
+##<> Source Loc: { "ln": 27, "cl": 9, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 52 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 27, "cl": 9, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 53 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 28, "cl": 5, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 54 		PointsTo: {empty}
+
+----------------------------------------------
+##<_ZN4Base11set_ctr_ptrEPi> Source Loc: { "ln": 7, "file": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 55 		PointsTo: { 56 }
+
+!!Target NodeID 56	 [<_ZN4Base11set_ctr_ptrEPi> Source Loc: { "ln": 7, "file": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<_ZN4Base11set_ctr_ptrEPi> Source Loc: { "ln": 7, "file": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 56 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 30, "cl": 10, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 57 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 30, "cl": 10, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 58 		PointsTo: {empty}
+
+----------------------------------------------
+##<_ZN4BaseC2Ev> Source Loc: { "ln": 20, "file": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 59 		PointsTo: { 60 }
+
+!!Target NodeID 60	 [<_ZN4BaseC2Ev> Source Loc: { "ln": 20, "file": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<_ZN4BaseC2Ev> Source Loc: { "ln": 20, "file": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 60 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 31, "cl": 10, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 61 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 31, "cl": 10, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 62 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 32, "cl": 10, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 63 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 32, "cl": 10, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 64 		PointsTo: {empty}
+
+----------------------------------------------
+##<call> Source Loc: { "ln": 34, "cl": 13, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 65 		PointsTo: {empty}
+
+----------------------------------------------
+##<_ZN4Base7get_ctrEv> Source Loc: { "ln": 11, "file": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 66 		PointsTo: { 67 }
+
+!!Target NodeID 67	 [<_ZN4Base7get_ctrEv> Source Loc: { "ln": 11, "file": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<_ZN4Base7get_ctrEv> Source Loc: { "ln": 11, "file": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 67 		PointsTo: {empty}
+
+----------------------------------------------
+##<call1> Source Loc: { "ln": 34, "cl": 10, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 68 		PointsTo: {empty}
+
+----------------------------------------------
+##<_ZNSolsEi> Source Loc: 
+Ptr 69 		PointsTo: { 70 }
+
+!!Target NodeID 70	 [<_ZNSolsEi> Source Loc: ] 
+----------------------------------------------
+##<_ZNSolsEi> Source Loc: 
+Ptr 70 		PointsTo: {empty}
+
+----------------------------------------------
+##<call2> Source Loc: { "ln": 34, "cl": 29, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 71 		PointsTo: {empty}
+
+----------------------------------------------
+##<_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_> Source Loc: 
+Ptr 72 		PointsTo: { 73 }
+
+!!Target NodeID 73	 [<_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_> Source Loc: ] 
+----------------------------------------------
+##<_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_> Source Loc: 
+Ptr 73 		PointsTo: {empty}
+
+----------------------------------------------
+##<_ZNSolsEPFRSoS_E> Source Loc: 
+Ptr 74 		PointsTo: { 75 }
+
+!!Target NodeID 75	 [<_ZNSolsEPFRSoS_E> Source Loc: ] 
+----------------------------------------------
+##<_ZNSolsEPFRSoS_E> Source Loc: 
+Ptr 75 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 36, "cl": 5, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 76 		PointsTo: {empty}
+
+----------------------------------------------
+##<llvm.dbg.declare> Source Loc: 
+Ptr 77 		PointsTo: { 78 }
+
+!!Target NodeID 78	 [<llvm.dbg.declare> Source Loc: ] 
+----------------------------------------------
+##<llvm.dbg.declare> Source Loc: 
+Ptr 78 		PointsTo: {empty}
+
+----------------------------------------------
+##<llvm.dbg.declare> Source Loc: 
+Ptr 79 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { 0th arg llvm.dbg.declare  }
+Ptr 80 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { 1st arg llvm.dbg.declare  }
+Ptr 81 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { 2nd arg llvm.dbg.declare  }
+Ptr 82 		PointsTo: {empty}
+
+----------------------------------------------
+##<_ZN4Base11set_ctr_ptrEPi> Source Loc: { "ln": 7, "file": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 83 		PointsTo: {empty}
+
+----------------------------------------------
+##<ctr> Source Loc: { 0th arg _ZN4Base11set_ctr_ptrEPi "ln": 7, "file": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 84 		PointsTo: { 43 }
+
+!!Target NodeID 43	 [<ctr> Source Loc: { "ln": 27, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<ctr.addr> Source Loc: { "ln": 7, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 85 		PointsTo: { 86 }
+
+!!Target NodeID 86	 [<ctr.addr> Source Loc: { "ln": 7, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<ctr.addr> Source Loc: { "ln": 7, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 86 		PointsTo: { 43 }
+
+!!Target NodeID 43	 [<ctr> Source Loc: { "ln": 27, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<> Source Loc: 
+Ptr 87 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 7, "cl": 34, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 88 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 8, "cl": 19, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 89 		PointsTo: { 43 }
+
+!!Target NodeID 43	 [<ctr> Source Loc: { "ln": 27, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<> Source Loc: { "ln": 8, "cl": 17, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 90 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 9, "cl": 5, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 91 		PointsTo: {empty}
+
+----------------------------------------------
+##<_ZN4BaseC2Ev> Source Loc: { "ln": 20, "file": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 92 		PointsTo: {empty}
+
+----------------------------------------------
+##<this> Source Loc: { 0th arg _ZN4BaseC2Ev "ln": 20, "file": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 93 		PointsTo: { 45 47 49 }
+
+!!Target NodeID 45	 [<obj1> Source Loc: { "ln": 30, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+!!Target NodeID 47	 [<obj2> Source Loc: { "ln": 31, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+!!Target NodeID 49	 [<obj3> Source Loc: { "ln": 32, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<this.addr> Source Loc: { "ln": 0, "fl": "" }
+Ptr 94 		PointsTo: { 95 }
+
+!!Target NodeID 95	 [<this.addr> Source Loc: { "ln": 0, "fl": "" }] 
+----------------------------------------------
+##<this.addr> Source Loc: { "ln": 0, "fl": "" }
+Ptr 95 		PointsTo: { 45 47 49 }
+
+!!Target NodeID 45	 [<obj1> Source Loc: { "ln": 30, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+!!Target NodeID 47	 [<obj2> Source Loc: { "ln": 31, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+!!Target NodeID 49	 [<obj3> Source Loc: { "ln": 32, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<> Source Loc: 
+Ptr 96 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 0, "cl": 0, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 97 		PointsTo: {empty}
+
+----------------------------------------------
+##<this1> Source Loc: 
+Ptr 98 		PointsTo: { 45 47 49 }
+
+!!Target NodeID 45	 [<obj1> Source Loc: { "ln": 30, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+!!Target NodeID 47	 [<obj2> Source Loc: { "ln": 31, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+!!Target NodeID 49	 [<obj3> Source Loc: { "ln": 32, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<> Source Loc: { "ln": 21, "cl": 9, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 99 		PointsTo: {empty}
+
+----------------------------------------------
+##<_ZN4Base9incrementEv> Source Loc: { "ln": 15, "file": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 100 		PointsTo: { 101 }
+
+!!Target NodeID 101	 [<_ZN4Base9incrementEv> Source Loc: { "ln": 15, "file": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<_ZN4Base9incrementEv> Source Loc: { "ln": 15, "file": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 101 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 22, "cl": 5, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 102 		PointsTo: {empty}
+
+----------------------------------------------
+##<_ZNSolsEi> Source Loc: 
+Ptr 103 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { 0th arg _ZNSolsEi  }
+Ptr 104 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { 1st arg _ZNSolsEi  }
+Ptr 105 		PointsTo: {empty}
+
+----------------------------------------------
+##<_ZN4Base7get_ctrEv> Source Loc: { "ln": 11, "file": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 106 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 12, "cl": 17, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 107 		PointsTo: { 43 }
+
+!!Target NodeID 43	 [<ctr> Source Loc: { "ln": 27, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<> Source Loc: { "ln": 12, "cl": 16, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 108 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 12, "cl": 9, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 109 		PointsTo: {empty}
+
+----------------------------------------------
+##<_ZNSolsEPFRSoS_E> Source Loc: 
+Ptr 110 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { 0th arg _ZNSolsEPFRSoS_E  }
+Ptr 111 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { 1st arg _ZNSolsEPFRSoS_E  }
+Ptr 112 		PointsTo: {empty}
+
+----------------------------------------------
+##<_ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_> Source Loc: 
+Ptr 113 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { 0th arg _ZSt4endlIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_  }
+Ptr 114 		PointsTo: {empty}
+
+----------------------------------------------
+##<_ZN4Base9incrementEv> Source Loc: { "ln": 15, "file": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 115 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 16, "cl": 10, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 116 		PointsTo: { 43 }
+
+!!Target NodeID 43	 [<ctr> Source Loc: { "ln": 27, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<> Source Loc: { "ln": 16, "cl": 18, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 117 		PointsTo: {empty}
+
+----------------------------------------------
+##<add> Source Loc: { "ln": 16, "cl": 18, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 118 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 16, "cl": 18, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 119 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 17, "cl": 5, "fl": "./testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 120 		PointsTo: {empty}
+
+----------------------------------------------
+##<_GLOBAL__sub_I_static_test.cpp> Source Loc: { "ln": 0, "file": "testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 121 		PointsTo: {empty}
+
+----------------------------------------------
+##<_GLOBAL__sub_I_static_test.cpp> Source Loc: { "ln": 0, "file": "testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 122 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: { "ln": 0, "cl": 0, "fl": "testing/atharva/cpp_codes/static_test.cpp" }
+Ptr 123 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: 
+Ptr 124 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: 
+Ptr 125 		PointsTo: { 128 }
+
+!!Target NodeID 128	 [<> Source Loc: ] 
+----------------------------------------------
+##<> Source Loc: 
+Ptr 126 		PointsTo: { 129 }
+
+!!Target NodeID 129	 [<> Source Loc: ] 
+----------------------------------------------
+##<> Source Loc: 
+Ptr 127 		PointsTo: { 130 }
+
+!!Target NodeID 130	 [<> Source Loc: ] 
+----------------------------------------------
+##<> Source Loc: 
+Ptr 128 		PointsTo: {empty}
+
+----------------------------------------------
+##<> Source Loc: 
+Ptr 129 		PointsTo: { 121 }
+
+!!Target NodeID 121	 [<_GLOBAL__sub_I_static_test.cpp> Source Loc: { "ln": 0, "file": "testing/atharva/cpp_codes/static_test.cpp" }] 
+----------------------------------------------
+##<> Source Loc: 
+Ptr 130 		PointsTo: {empty}
+
+----------------------------------------------
+Writing 'callgraph_final.dot'...

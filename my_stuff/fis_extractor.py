@@ -26,6 +26,14 @@ def parse_pta_input(file_path):
         if prefix.strip().startswith("Glob"):
             global_ids.add(int(node_id))
 
+    # Loc-less globals (e.g. internal statics like func.si or C++ _ZZ...) omit "ln"/"fl" in SVF output
+    static_matches = re.findall(
+        r"##<(?P<name>(?:_ZZ[^>]+|[^.\s>][^>]*\.[^>]+))> Source Loc: \{\s*Glob\s*\}\nPtr (\d+)",
+        content,
+    )
+    for name, node_id in static_matches:
+        token_map.setdefault(int(node_id), (name, None, None))
+
     matches = re.findall(r"Ptr (\d+)\s+PointsTo: {(.*)}", content) # {empty} sets don't get captured as no space after opening brace
 
     for match in matches:
@@ -161,6 +169,38 @@ def remove_dead_nodes(graph, token_map, func_name_map):
 
 #     return new_graph, new_token_map
 
+def resolve_internal_static(name, func_name_map):
+    """Extract (var_name, func_name) from '<func>.<var>' or C++ '_ZZ<func>E<var>', or None."""
+    # C++ Itanium ABI internal static: _ZZ<mangled_func>E<var>
+    # TODO(Joshi-Atharva): Explore the use of existing demangle() function here to avoid duplication of logic.
+    if name.startswith("_Z"):
+        if shutil.which("c++filt"):
+            try:
+                result = subprocess.run(["c++filt", "-n", name], capture_output=True, text=True, check=True)
+                demangled = result.stdout.strip()
+                if "::" in demangled:
+                    func_part, var_part = demangled.rsplit("::", 1)
+                    return var_part, func_part.split("(")[0]
+            except subprocess.CalledProcessError:
+                return None
+        return None
+
+    if "." not in name or name.startswith((".", "__const.", "llvm.")):
+        return None
+
+    if not func_name_map:
+        func_part, var_part = name.split(".", 1)
+        return var_part, func_part
+
+    # Match longest prefix before '.' so dotted clones (e.g. 'foo.18.si') resolve 'foo.18' first.
+    parts = name.split(".")
+    for i in range(len(parts) - 1, 0, -1):
+        func_part = ".".join(parts[:i])
+        if func_part in func_name_map:
+            return ".".join(parts[i:]), func_name_map[func_part]
+
+    return None
+
 def map_variables_to_functions(token_map, func_name_map, global_ids=frozenset()):
     # How the function works:
     # - I found that all functions also have dummy points-to entries in the SVF output.
@@ -172,11 +212,11 @@ def map_variables_to_functions(token_map, func_name_map, global_ids=frozenset())
     func_starts = []
     seen_funcs = set()
     
-    sorted_tokens = sorted(token_map.items(), key=lambda x: int(x[1][2])) # Sort by line
+    sorted_tokens = sorted(token_map.items(), key=lambda x: int(x[1][2]) if x[1][2] is not None else -1) # Sort by line
 
     for _, (name, file, line) in sorted_tokens:
         # Check if the token name is one of the known function names (mangled)
-        if name in func_name_map:
+        if line is not None and name in func_name_map:
             line_int = int(line)
             # Use demangled name for later suffixing? No, we store the demangled name in the entry
             demangled_name = func_name_map[name]
@@ -194,8 +234,6 @@ def map_variables_to_functions(token_map, func_name_map, global_ids=frozenset())
     new_token_map = {}
     
     for node_id, (name, file, line) in token_map.items():
-        line_int = int(line)
-        
         if name in func_name_map:
              demangled = func_name_map[name]
              new_token_map[node_id] = (demangled, file, line)
@@ -205,10 +243,21 @@ def map_variables_to_functions(token_map, func_name_map, global_ids=frozenset())
         if node_id in global_ids:
             new_token_map[node_id] = (name, file, line)
             continue
+
+        # Loc-less entries (e.g. internal statics); drop unrecognized compiler artifacts
+        if line is None:
+            resolved = resolve_internal_static(name, func_name_map)
+            if resolved:
+                var_name, func_name = resolved
+                new_token_map[node_id] = (f"{var_name}_{func_name}", file, line)
+            continue
+
+        line_int = int(line)
              
         target_func = None
         if file in funcs_by_file:
             candidates = funcs_by_file[file]
+            # TODO(Joshi-Atharva): Explore use of binary search here.
             for f_start, f_name in candidates:
                 if f_start <= line_int:
                     target_func = f_name

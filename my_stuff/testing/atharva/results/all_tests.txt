@@ -1,4 +1,6 @@
+Processing ./testing/atharva/c_codes/all_tests.c with WPA flags: -ander
 Pointer                                                      Pointees
+si_func                                                      {num_func}
 num                                                          {}
 y                                                            {num}
 q                                                            {num}
