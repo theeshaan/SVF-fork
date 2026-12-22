@@ -26,3 +26,8 @@ doxygen/
 cmake-build-debug/
 compile_commands.json
 *deleteit*
+my_stuff/notes/atharva/
+*__pycache__*
+SVF-fork.code-workspace
+callgraph_final.dot
+callgraph_initial.dot

@@ -1,0 +1,13 @@
+Processing ./testing/atharva/cpp_codes/static_test.cpp with WPA flags: -ander
+Pointer                                                      Pointees
+ctr_main                                                     {}
+obj1_main                                                    {}
+obj2_main                                                    {}
+obj3_main                                                    {}
+call_main                                                    {}
+call1_main                                                   {}
+call2_main                                                   {}
+ctr_Base::set_ctr_ptr                                        {ctr_main}
+ctr.addr_Base::set_ctr_ptr                                   {ctr_main}
+this_Base::Base                                              {obj3_main, obj1_main, obj2_main}
+add_Base::increment                                          {}
